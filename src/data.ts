@@ -1,8 +1,9 @@
+import autoCves from './cves.auto.json'
 // Every string the site shows. Edit this file first.
 
 export const BRAND = {
   name: 'BountyProofs',
-  tagline: 'PoC bug bounty dan CVE terbaru, satu tempat.',
+  tagline: 'PoC bug bounty dan CVE terbaru — jelas, bisa diulang, tanpa drama.',
 }
 
 export const NAV = [
@@ -13,15 +14,15 @@ export const NAV = [
 
 export const HOME = {
   eyebrow: 'BountyProofs / 2026',
-  title: ['Proof of concept bug bounty,', 'dan CVE', 'yang perlu kamu tahu.'],
-  body: 'Kumpulan PoC yang bisa dijalankan ulang, catatan triage, dan ringkasan CVE terbaru. Semua ditulis sebagai file markdown di satu folder, tanpa panel admin.',
+  title: ['PoC bug bounty dan CVE', 'yang bisa kamu', 'uji ulang sendiri.'],
+  body: 'Setiap tulisan di sini punya satu tujuan: kamu bisa mengulang langkahnya sendiri. Ada request asli, alasan sebuah temuan dianggap valid, dan catatan kenapa triager menerimanya — bukan cuma tangkapan layar.',
   scroll: 'Lihat PoC',
   cveEyebrow: 'CVE terbaru',
   cveTitle: 'Yang sedang ramai',
-  cveBody: 'Ringkasan singkat, CVSS, dan tautan ke NVD. Daftar ini diedit manual di src/data.ts.',
-  cveNote: 'Klik salah satu untuk membaca ringkasannya dulu; tautan NVD ada di akhir artikel.',
+  cveBody: 'Kerentanan yang paling banyak dibahas belakangan ini, lengkap dengan skor dan konteks singkat supaya kamu tahu harus mulai dari mana.',
+  cveNote: 'CVE terbaru diambil otomatis dari Tenable dan diterjemahkan mesin. Detail resmi dan skor terbaru selalu ada di NVD.',
   listEyebrow: 'PoC',
-  listTitle: 'Proof of concept terbaru',
+  listTitle: 'PoC terbaru, siap diuji ulang',
 }
 
 export const ART = {
@@ -34,11 +35,17 @@ export type Cve = {
   vendor: string
   date: string
   cvss: number
-  severity: 'Kritis' | 'Tinggi' | 'Sedang'
+  severity: 'Kritis' | 'Tinggi' | 'Sedang' | 'Rendah'
   slug: string
 }
 
-export const CVES: Cve[] = [
+/*
+  CVE otomatis dari Tenable (scripts/fetch-tenable-cves.mjs → src/cves.auto.json),
+  tampil di atas daftar manual. Jalankan `bun run cve:sync` untuk memperbarui.
+*/
+const AUTO_CVES = autoCves as Cve[]
+
+const MANUAL_CVES: Cve[] = [
   {
     id: 'CVE-2024-6387',
     title: 'regreSSHion: race condition di sshd yang berujung eksekusi kode root',
@@ -86,22 +93,25 @@ export const CVES: Cve[] = [
   },
 ]
 
+const autoIds = new Set(AUTO_CVES.map((c) => c.id))
+export const CVES: Cve[] = [...AUTO_CVES, ...MANUAL_CVES.filter((c) => !autoIds.has(c.id))]
+
 export const ABOUT = {
   eyebrow: 'Tentang',
-  title: 'Bukti dulu, klaim belakangan.',
+  title: 'Bug bounty bukan soal siapa paling cepat, tapi siapa paling jelas.',
   body: [
-    'BountyProofs adalah catatan kerja saya saat menguji program bug bounty: langkah reproduksi, request yang dipakai, dan alasan sebuah temuan dianggap valid. Tujuannya supaya orang lain bisa mengulang hasilnya, bukan cuma percaya pada screenshot.',
-    'Setiap tulisan adalah satu file .md di folder articles/. Daftar CVE ada di src/data.ts. Tidak ada database, tidak ada panel admin, dan tidak ada data peneliti lain yang disimpan di sini.',
+    'Banyak laporan bagus kalah bukan karena temuannya lemah, tapi karena tidak bisa direproduksi. BountyProofs ada untuk menutup jarak itu: langkah yang jelas, dampak yang jujur, dan bukti yang bisa diperiksa ulang kapan saja.',
+    'Cakupannya kerentanan web dan browser — IDOR, race condition, business logic, sampai abuse fitur browser yang sering dianggap sepele. Kalau kamu menemukan hal serupa, catatan di sini bisa jadi titik awal sebelum menulis laporan sendiri.',
   ],
   facts: [
-    { label: 'Fokus', value: 'Web & infra' },
-    { label: 'Format PoC', value: 'Markdown' },
-    { label: 'Panel admin', value: 'Tidak ada' },
+    { label: 'Fokus', value: 'Web & browser' },
+    { label: 'Isi', value: 'PoC + CVE' },
+    { label: 'Bahasa', value: 'Indonesia' },
   ],
 }
 
 export const FOOTER = {
-  blurb: 'PoC bug bounty dan ringkasan CVE, ditulis ulang supaya bisa diverifikasi sendiri.',
+  blurb: 'Catatan PoC bug bounty dan CVE terbaru. Ditulis supaya bisa diuji ulang, bukan cuma dipercaya.',
   columns: [
     { title: 'Situs', links: [['PoC', '/#arsip'], ['CVE', '/#cve'], ['Tentang', '/#tentang']] },
     { title: 'Lainnya', links: [['Status', '/api/health']] },

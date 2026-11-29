@@ -17,9 +17,9 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const VARIANTS: Record<ButtonVariant, string> = {
   // The reference's light-grey square CTA.
-  primary: 'bg-invert text-invert-fg hover:bg-invert/88 active:bg-invert/80 border border-invert',
+  primary: 'cut-corner bg-invert text-invert-fg hover:bg-accent-3 hover:border-accent-3 active:bg-invert/80 border border-invert uppercase tracking-[0.06em]',
   // The outlined "Sign up".
-  outline: 'border border-line-strong text-fg hover:bg-surface-2 hover:border-muted/60 active:bg-raised',
+  outline: 'border border-accent-2/60 text-accent-2 hover:bg-accent-2/10 hover:border-accent-2 active:bg-raised uppercase tracking-[0.06em]',
   ghost: 'text-muted hover:text-fg hover:bg-surface-2 active:bg-raised border border-transparent',
   danger: 'border border-danger/50 text-danger hover:bg-danger/10 active:bg-danger/15',
 }

@@ -7,8 +7,8 @@ export function SectionHead({ eyebrow, title, body, className, children }: { eye
   return (
     <div className={cn('flex flex-col gap-4 md:flex-row md:items-end md:justify-between', className)}>
       <div className="max-w-3xl">
-        <p className="font-mono text-xs tracking-[0.14em] text-muted uppercase">{eyebrow}</p>
-        <h2 className="mt-4 text-[34px] leading-[1.05] font-semibold tracking-[-0.035em] text-balance md:text-[44px]">{title}</h2>
+        <p className="eyebrow font-mono text-xs tracking-[0.14em] text-accent-2 uppercase">{eyebrow}</p>
+        <h2 className="font-display mt-4 text-[30px] text-balance md:text-[40px]">{title}</h2>
         {body && <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-muted">{body}</p>}
       </div>
       {children}

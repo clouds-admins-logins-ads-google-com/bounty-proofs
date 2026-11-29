@@ -8,12 +8,19 @@ import { Badge } from '@/components/LabelChip'
 import { SectionHead } from '@/components/Section'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { ABOUT, ART, CVES, FOOTER, HOME, NAV } from '@/data'
-import { articles, formatDate } from '@/lib/articles'
+import { pocArticles as articles, formatDate } from '@/lib/articles'
 import { EASE } from '@/lib/motion'
 import { Link, navigate } from '@/lib/router'
 import { IsoStack } from './IsoStack'
 
 const GUTTER = 'px-4 sm:px-9'
+
+const SEVERITY_CLASS: Record<string, string> = {
+  Kritis: '!border-accent !bg-accent !text-invert-fg',
+  Tinggi: '!border-accent-3/70 !text-accent-3',
+  Sedang: '!border-accent-2/60 !text-accent-2',
+  Rendah: '',
+}
 
 export function SiteNav() {
   return (
@@ -90,7 +97,7 @@ function Hero() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE.out }}
-            className="font-mono text-xs tracking-[0.16em] text-muted uppercase"
+            className="eyebrow font-mono text-xs tracking-[0.16em] text-accent-2 uppercase"
           >
             {HOME.eyebrow}
           </motion.p>
@@ -98,10 +105,10 @@ function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.06, ease: EASE.out }}
-            className="mt-6 max-w-[15ch] text-[42px] leading-[1.05] font-semibold tracking-[-0.04em] text-balance sm:text-[54px] lg:text-[60px]"
+            className="font-display glitch mt-6 max-w-[15ch] text-[38px] text-balance sm:text-[50px] lg:text-[56px]"
           >
             {HOME.title.map((line, index) => (
-              <span key={line} className={index === HOME.title.length - 1 ? 'text-muted' : undefined}>
+              <span key={line} className={index === HOME.title.length - 1 ? 'text-accent' : undefined}>
                 {line}{' '}
               </span>
             ))}
@@ -137,10 +144,10 @@ function Hero() {
         >
           <div className="w-full max-w-[420px] border border-line bg-surface">
             <div className="flex h-9 items-center gap-2 border-b border-line px-3">
-              <span className="size-1.5 bg-line-strong" aria-hidden />
-              <span className="size-1.5 bg-line-strong" aria-hidden />
-              <span className="size-1.5 bg-line-strong" aria-hidden />
-              <span className="ml-2 font-mono text-[11px] text-muted">poc.txt</span>
+              <span className="size-1.5 bg-accent" aria-hidden />
+              <span className="size-1.5 bg-accent-3" aria-hidden />
+              <span className="size-1.5 bg-accent-2" aria-hidden />
+              <span className="ml-2 font-mono text-[12px] text-muted">poc.txt</span>
             </div>
             <div className="hatch relative px-3 py-6 sm:px-5 sm:py-7">
               <AsciiArt />
@@ -159,34 +166,36 @@ function CveSection() {
   return (
     <section id="cve" className={GUTTER + ' scroll-mt-16 border-b border-line py-20'}>
       <SectionHead eyebrow={HOME.cveEyebrow} title={HOME.cveTitle} body={HOME.cveBody} />
-      <ul className="mt-10 border-t border-line">
-        {CVES.map((cve) => (
-          <li key={cve.id} className="group relative border-b border-line">
-            <div
-              className="hatch pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-              aria-hidden
-            />
-            <Link
-              to={`/artikel/${cve.slug}`}
-              className="relative grid gap-3 px-1 py-5 sm:grid-cols-[190px_minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:px-4"
-            >
-              <span className="font-mono text-[13px] text-fg underline decoration-line-strong underline-offset-4 transition-colors group-hover:decoration-fg">
-                {cve.id}
-              </span>
-              <div className="min-w-0">
-                <p className="text-[15px] leading-snug">{cve.title}</p>
-                <p className="mt-1 font-mono text-[11px] text-muted">
-                  {cve.vendor} · {formatDate(cve.date)}
-                </p>
-              </div>
-              <div className="flex items-center gap-3 sm:justify-end">
-                <Badge>{cve.severity}</Badge>
-                <span className="font-mono text-[11px] text-muted tabular-nums">CVSS {cve.cvss.toFixed(1)}</span>
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <div className="cve-scroll mt-10 max-h-[320px] overflow-y-auto overscroll-contain border-t border-line pr-1">
+        <ul>
+          {CVES.map((cve) => (
+            <li key={cve.id} className="neon-row group relative border-b border-line last:border-b-0">
+              <div
+                className="hatch pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                aria-hidden
+              />
+              <Link
+                to={`/artikel/${cve.slug}`}
+                className="relative grid gap-3 px-1 py-5 sm:grid-cols-[190px_minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:px-4"
+              >
+                <span className="font-mono text-[14px] text-accent-2 underline decoration-line-strong underline-offset-4 transition-colors group-hover:decoration-accent-2">
+                  {cve.id}
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[15px] leading-snug">{cve.title}</p>
+                  <p className="mt-1 font-mono text-[11px] text-muted">
+                    {cve.vendor} · {formatDate(cve.date)}
+                  </p>
+                </div>
+                <div className="flex items-center gap-3 sm:justify-end">
+                  <Badge className={SEVERITY_CLASS[cve.severity]}>{cve.severity}</Badge>
+                  <span className="font-mono text-[11px] text-muted tabular-nums">CVSS {cve.cvss.toFixed(1)}</span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
       <p className="mt-4 font-mono text-[11px] text-muted">{HOME.cveNote}</p>
     </section>
   )
@@ -200,11 +209,11 @@ function ArticleRow({ article, index }: { article: (typeof articles)[number]; in
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.5, delay: Math.min(index * 0.05, 0.2), ease: EASE.out }}
-      className="group relative border-b border-line"
+      className="neon-row group relative border-b border-line"
     >
       <div className="hatch pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100" aria-hidden />
       <Link to={`/artikel/${article.slug}`} className="relative flex flex-col gap-3 px-1 py-8 sm:flex-row sm:items-baseline sm:gap-8 sm:px-4">
-        <span className="font-mono text-xs text-faint tabular-nums">{number}</span>
+        <span className="font-mono text-xs text-accent tabular-nums">{number}</span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] text-muted">
             <time dateTime={article.date}>{formatDate(article.date)}</time>
@@ -214,7 +223,7 @@ function ArticleRow({ article, index }: { article: (typeof articles)[number]; in
               <Badge key={tag}>{tag}</Badge>
             ))}
           </div>
-          <h3 className="mt-3 text-[23px] leading-[1.2] font-medium tracking-[-0.025em] transition-colors group-hover:text-fg sm:text-[26px]">
+          <h3 className="mt-3 text-[23px] leading-[1.2] font-medium tracking-[-0.025em] transition-colors group-hover:text-accent sm:text-[26px]">
             {article.title}
           </h3>
           <p className="mt-2 max-w-[68ch] text-[15px] leading-relaxed text-muted">{article.excerpt}</p>
@@ -245,8 +254,8 @@ function About() {
     <section id="tentang" className={GUTTER + ' scroll-mt-16 py-20'}>
       <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
         <div>
-          <p className="font-mono text-xs tracking-[0.14em] text-muted uppercase">{ABOUT.eyebrow}</p>
-          <h2 className="mt-4 max-w-[24ch] text-[32px] leading-[1.1] font-semibold tracking-[-0.035em] text-balance sm:text-[40px]">
+          <p className="eyebrow font-mono text-xs tracking-[0.14em] text-accent-2 uppercase">{ABOUT.eyebrow}</p>
+          <h2 className="font-display mt-4 max-w-[24ch] text-[28px] text-balance sm:text-[36px]">
             {ABOUT.title}
           </h2>
           {ABOUT.body.map((paragraph) => (
@@ -265,14 +274,14 @@ function About() {
             <span className="font-mono text-[11px] text-muted">tentang.txt</span>
           </div>
           <div className="px-5 py-6">
-            <pre className="font-mono text-[10px] leading-[1.7] text-muted sm:text-[11px]">{`> siapa ini?
-  penulis, bukan admin
+            <pre className="font-mono text-[12px] leading-[1.7] text-accent-2 sm:text-[13px]">{`> apa ini?
+  catatan bug bounty
 
-> isinya apa?
-  catatan pendek
+> buat siapa?
+  hunter & defender
 
-> admin panel?
-  404 not found`}</pre>
+> kenapa?
+  biar bisa diulang`}</pre>
             <dl className="mt-7 border-t border-line">
               {ABOUT.facts.map((fact) => (
                 <div key={fact.label} className="flex items-center justify-between border-b border-line py-3">

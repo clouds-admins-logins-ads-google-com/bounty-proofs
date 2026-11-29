@@ -1,0 +1,74 @@
+[
+  {
+    "id": "CVE-2026-138048",
+    "title": "ntfy sebelum v2.38.3 berisi kerentanan pemalsuan permintaan sisi server yang memungkinkan penyerang jarak…",
+    "vendor": "Debian",
+    "date": "2026-11-27",
+    "cvss": 6.9,
+    "severity": "Sedang",
+    "slug": "cve-2026-138048"
+  },
+  {
+    "id": "CVE-2026-138034",
+    "title": "bigcommerce-api-mcp sebelum 1.0.1 berisi kerentanan autentikasi yang hilang yang memungkinkan penyerang jarak…",
+    "vendor": "bigcommerce-api-mcp",
+    "date": "2026-11-27",
+    "cvss": 8.7,
+    "severity": "Tinggi",
+    "slug": "cve-2026-138034"
+  },
+  {
+    "id": "CVE-2026-138033",
+    "title": "mcp-video-analyzer 0.2.0 sebelum 0.10.1 berisi kerentanan pemalsuan permintaan sisi server yang memungkinkan…",
+    "vendor": "mcp-video-analyzer",
+    "date": "2026-11-27",
+    "cvss": 7,
+    "severity": "Tinggi",
+    "slug": "cve-2026-138033"
+  },
+  {
+    "id": "CVE-2026-138004",
+    "title": "Kerentanan keamanan telah terdeteksi di TRENDnet TEW-751DR dan TEW-733GR 1.03B01",
+    "vendor": "Trendnet",
+    "date": "2026-11-27",
+    "cvss": 10,
+    "severity": "Kritis",
+    "slug": "cve-2026-138004"
+  },
+  {
+    "id": "CVE-2026-138003",
+    "title": "Kelemahan telah diidentifikasi dalam TRENDnet TEW-751DR 1.03B01",
+    "vendor": "Trendnet",
+    "date": "2026-11-27",
+    "cvss": 9.5,
+    "severity": "Kritis",
+    "slug": "cve-2026-138003"
+  },
+  {
+    "id": "CVE-2026-137974",
+    "title": "Sebuah cacat ditemukan dalam penyetelan: Kerentanan ini memungkinkan peningkatan hak istimewa lokal karena…",
+    "vendor": "Redhat",
+    "date": "2026-11-27",
+    "cvss": 7,
+    "severity": "Tinggi",
+    "slug": "cve-2026-137974"
+  },
+  {
+    "id": "CVE-2026-137941",
+    "title": "Sebuah cacat ditemukan di GIMP: Penyetel konfigurasi Levels tidak memvalidasi enum saluran sebelum…",
+    "vendor": "Redhat",
+    "date": "2026-11-27",
+    "cvss": 7.8,
+    "severity": "Tinggi",
+    "slug": "cve-2026-137941"
+  },
+  {
+    "id": "CVE-2026-107967",
+    "title": "HCL Verse untuk Android menyertakan kode dekripsi untuk kompatibilitas dengan nilai yang disimpan secara…",
+    "vendor": "HCL Verse",
+    "date": "2026-11-27",
+    "cvss": 1.8,
+    "severity": "Rendah",
+    "slug": "cve-2026-107967"
+  }
+]

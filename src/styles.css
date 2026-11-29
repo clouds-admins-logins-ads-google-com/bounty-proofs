@@ -11,32 +11,40 @@
 */
 :root,
 [data-theme='dark'] {
-  --c-bg: #0e0e10;
-  --c-surface: #121214;
-  --c-surface-2: #18181b;
-  --c-raised: #1c1c20;
-  --c-line: #26262b;
-  --c-line-strong: #3b3b41;
-  --c-fg: #f2f2f3;
-  --c-muted: #a1a1a8;
-  --c-faint: #84848c;
-  --c-skel: #2a2a2f;
-  --c-invert: #e7e7e8;
-  --c-invert-fg: #0e0e10;
-  --c-hatch: rgb(255 255 255 / 0.06);
+  /* Neon hacker / street-art: ungu-hitam, magenta, sian, kuning asam. */
+  --c-bg: #07060d;
+  --c-surface: #0d0b16;
+  --c-surface-2: #151022;
+  --c-raised: #1b1530;
+  --c-line: #2a2142;
+  --c-line-strong: #4b3b70;
+  --c-fg: #f4f1ff;
+  --c-muted: #aaa1c6;
+  --c-faint: #7f769e;
+  --c-skel: #2a2142;
+  --c-invert: #ff2d95;
+  --c-invert-fg: #07060d;
+  --c-hatch: rgb(255 45 149 / 0.14);
   --c-scrim: rgb(0 0 0 / 0.6);
-  --c-stack: #d4d4d8;
+  --c-stack: #00e5ff;
+
+  --c-accent: #ff2d95;
+  --c-accent-2: #00e5ff;
+  --c-accent-3: #f5ff3b;
+  --c-glow: rgb(255 45 149 / 0.16);
+  --c-glow-2: rgb(0 229 255 / 0.1);
+  --c-scan: rgb(0 0 0 / 0.22);
 
   --c-backlog: #8a8a93;
   --c-todo: #94a3b8;
-  --c-progress: #f5a524;
+  --c-progress: #f5ff3b;
   --c-review: #a78bfa;
-  --c-blocked: #f43f5e;
-  --c-done: #22c55e;
+  --c-blocked: #ff2d95;
+  --c-done: #3dffa8;
   --c-canceled: #6b6b73;
 
   --c-chart-open: #c27a12;
-  --c-danger: #fb7185;
+  --c-danger: #ff4d8d;
   --c-chart-closed: #6f8ff0;
 
   color-scheme: dark;
@@ -44,28 +52,36 @@
 
 :root[data-theme='light'],
 [data-theme='light'] {
-  --c-bg: #fafafa;
-  --c-surface: #ffffff;
-  --c-surface-2: #f4f4f5;
-  --c-raised: #ffffff;
-  --c-line: #e4e4e7;
-  --c-line-strong: #c9c9cf;
-  --c-fg: #0e0e10;
-  --c-muted: #5b5b63;
-  --c-faint: #6b6b73;
-  --c-skel: #e4e4e7;
-  --c-invert: #111113;
-  --c-invert-fg: #fafafa;
-  --c-hatch: rgb(0 0 0 / 0.06);
+  /* Versi terang: kertas poster, tinta magenta & biru. */
+  --c-bg: #f5f2ea;
+  --c-surface: #fffdf7;
+  --c-surface-2: #efeadf;
+  --c-raised: #fffdf7;
+  --c-line: #ddd5c6;
+  --c-line-strong: #b9ad97;
+  --c-fg: #140f22;
+  --c-muted: #554d68;
+  --c-faint: #6e6680;
+  --c-skel: #ddd5c6;
+  --c-invert: #d4006f;
+  --c-invert-fg: #fffdf7;
+  --c-hatch: rgb(212 0 111 / 0.1);
   --c-scrim: rgb(10 10 12 / 0.35);
-  --c-stack: #3f3f46;
+  --c-stack: #0077a8;
+
+  --c-accent: #d4006f;
+  --c-accent-2: #0077a8;
+  --c-accent-3: #7a6f00;
+  --c-glow: rgb(212 0 111 / 0.08);
+  --c-glow-2: rgb(0 119 168 / 0.06);
+  --c-scan: rgb(20 15 34 / 0.04);
 
   --c-backlog: #8a8a93;
   --c-todo: #64748b;
-  --c-progress: #b45309;
+  --c-progress: #7a6f00;
   --c-review: #7c3aed;
-  --c-blocked: #e11d48;
-  --c-done: #16a34a;
+  --c-blocked: #d4006f;
+  --c-done: #0f8f5c;
   --c-canceled: #a1a1aa;
 
   --c-chart-open: #c2410c;
@@ -76,8 +92,13 @@
 }
 
 @theme inline {
-  --font-sans: 'Geist', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Share Tech Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-display: 'Bungee', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+  --color-accent: var(--c-accent);
+  --color-accent-2: var(--c-accent-2);
+  --color-accent-3: var(--c-accent-3);
 
   --color-bg: var(--c-bg);
   --color-surface: var(--c-surface);
@@ -176,12 +197,12 @@
     min-height: 100dvh;
   }
   ::selection {
-    background: var(--c-fg);
-    color: var(--c-bg);
+    background: var(--c-accent);
+    color: var(--c-invert-fg);
   }
   :focus-visible,
   [data-force~='focus'] {
-    outline: 2px solid var(--c-fg);
+    outline: 2px solid var(--c-accent-2);
     outline-offset: 2px;
   }
   button,
@@ -244,14 +265,31 @@
   */
   .ascii-art {
     margin: 0;
-    font-family: "Geist Mono", ui-monospace, "SFMono-Regular", "DejaVu Sans Mono", monospace;
+    font-family: var(--font-mono), ui-monospace, "SFMono-Regular", "DejaVu Sans Mono", monospace;
     font-size: clamp(6.5px, 2.05vw, 10px);
     line-height: 1.36;
     letter-spacing: 0;
     white-space: pre;
-    color: var(--c-fg);
+    color: var(--c-accent-2);
+    background: linear-gradient(120deg, var(--c-accent-2) 0%, var(--c-accent) 70%, var(--c-accent-3) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
     user-select: none;
     overflow: visible;
+  }
+  /* Lengan + papan kucing yang mengikuti cursor (src/components/AsciiArt.tsx).
+     Ukurannya sama persis dengan gambar, jadi gradasinya otomatis sejajar. */
+  .ascii-paw {
+    position: absolute;
+    inset: 0;
+    display: block;
+    white-space: pre;
+    will-change: transform;
+    background: inherit;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
   /* Rendered markdown from /articles. */
   .article-body {
@@ -265,10 +303,12 @@
   }
   .article-body h2 {
     margin-top: 2.3em;
-    font-size: 27px;
+    font-family: var(--font-display);
+    font-size: 24px;
     line-height: 1.2;
-    font-weight: 600;
-    letter-spacing: -0.03em;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
     scroll-margin-top: 88px;
   }
   .article-body h3 {
@@ -290,14 +330,18 @@
   .article-body em {
     color: var(--c-fg);
   }
+  .article-body h2::before {
+    content: '> ';
+    color: var(--c-accent-2);
+  }
   .article-body a {
-    color: var(--c-fg);
+    color: var(--c-accent);
     text-decoration: underline;
-    text-decoration-color: var(--c-line-strong);
+    text-decoration-color: color-mix(in srgb, var(--c-accent) 45%, transparent);
     text-underline-offset: 3px;
   }
   .article-body a:hover {
-    text-decoration-color: var(--c-fg);
+    text-decoration-color: var(--c-accent);
   }
   .article-body ul,
   .article-body ol {
@@ -317,8 +361,8 @@
     top: 0.78em;
     left: 0;
     width: 8px;
-    height: 1px;
-    background: var(--c-line-strong);
+    height: 2px;
+    background: var(--c-accent);
   }
   .article-body ol {
     list-style: decimal;
@@ -332,7 +376,7 @@
     margin-top: 0.45em;
   }
   .article-body blockquote {
-    border-left: 1px solid var(--c-line-strong);
+    border-left: 3px solid var(--c-accent-3);
     padding-left: 1.2em;
     font-size: 18px;
     line-height: 1.7;
@@ -347,10 +391,12 @@
     background: var(--c-surface-2);
     border: 1px solid var(--c-line);
     padding: 0.1em 0.35em;
+    color: var(--c-accent-2);
   }
   .article-body pre {
     background: var(--c-surface);
     border: 1px solid var(--c-line);
+    border-left: 3px solid var(--c-accent-2);
     padding: 16px 18px;
     overflow-x: auto;
     line-height: 1.7;
@@ -374,6 +420,11 @@
     padding: 9px 12px;
     text-align: left;
   }
+  .article-body summary {
+    cursor: pointer;
+    font-family: var(--font-mono);
+    color: var(--c-accent-2);
+  }
   .article-body th {
     font-family: var(--font-mono);
     font-size: 12px;
@@ -392,6 +443,110 @@
     max-width: 100%;
     border: 1px solid var(--c-line);
   }
+}
+
+/* CVE list scrolls inside its own box, so the page stays short. */
+.cve-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-line-strong) transparent;
+}
+.cve-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.cve-scroll::-webkit-scrollbar-thumb {
+  background: var(--c-accent);
+}
+.cve-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/*
+  Suasana layar CRT: cahaya neon di sudut, garis scan tipis, dan kotak piksel
+  samar. Semua pointer-events: none, jadi tidak mengganggu klik.
+*/
+body {
+  background:
+    radial-gradient(900px 500px at 100% -10%, var(--c-glow), transparent 60%),
+    radial-gradient(700px 480px at -10% 30%, var(--c-glow-2), transparent 60%),
+    var(--c-bg);
+  background-attachment: fixed;
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, var(--c-scan) 2px 3px);
+}
+/* Lapisan halaman dibuat transparan supaya cahaya latar terlihat. */
+.min-h-dvh.bg-bg {
+  background: transparent;
+}
+
+/* Judul display: blok kapital ala poster jalanan. */
+.font-display {
+  font-weight: 400 !important;
+  letter-spacing: 0.005em !important;
+  text-transform: uppercase;
+  line-height: 1.02 !important;
+}
+
+/* Glitch: bayangan RGB terbelah magenta/sian, sesekali melompat. */
+.glitch {
+  text-shadow:
+    2px 0 0 color-mix(in srgb, var(--c-accent) 85%, transparent),
+    -2px 0 0 color-mix(in srgb, var(--c-accent-2) 85%, transparent);
+  animation: glitch-jump 5s steps(1) infinite;
+}
+@keyframes glitch-jump {
+  0%, 90%, 100% {
+    transform: none;
+    clip-path: none;
+  }
+  91% {
+    transform: translate(-3px, 1px) skewX(-4deg);
+    text-shadow: 5px 0 0 var(--c-accent), -5px 0 0 var(--c-accent-2);
+    clip-path: inset(10% 0 55% 0);
+  }
+  92% {
+    transform: translate(3px, -1px);
+    clip-path: inset(60% 0 8% 0);
+  }
+  93% {
+    transform: translate(-1px, 0);
+    text-shadow: -4px 0 0 var(--c-accent-3), 4px 0 0 var(--c-accent);
+    clip-path: none;
+  }
+}
+
+/* Label kecil bergaya terminal: "// cve terbaru". */
+.eyebrow::before {
+  content: '// ';
+  color: var(--c-accent);
+}
+
+/* Tombol utama: sudut terpotong seperti stiker. */
+.cut-corner {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+/* Baris daftar: garis neon di kiri saat hover. */
+.neon-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--c-accent);
+  box-shadow: 0 0 12px var(--c-accent);
+  transform: scaleY(0);
+  transition: transform 0.2s ease-out;
+  z-index: 1;
+}
+.neon-row:hover::before {
+  transform: scaleY(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
